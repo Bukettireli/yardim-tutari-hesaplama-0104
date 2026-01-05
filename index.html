@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaTV - Yardım Tutarı Hesaplama</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📺 MediaTV Yardım Kampanyası</h1>
+            <p class="subtitle">Ahmet Bey'in Bağış Hesaplama Sistemi</p>
+        </header>
+
+        <div class="aciklama-panel">
+            <div class="aciklama-icon">💝</div>
+            <div class="aciklama-metin">
+                <h3>Kampanya Kuralı</h3>
+                <p>Ahmet Bey, bağışçıların isimlerinde kendi adındaki harflerden 
+                (<strong>A, H, M, E, T</strong>) kaç tane geçiyorsa, 
+                bunun <strong>1000 katı kadar TL</strong> bağışta bulunacak!</p>
+            </div>
+        </div>
+
+    
+        <div class="istatistik-panel">
+            <div class="istatistik-kart tutar-kart">
+                <div class="istatistik-icon">💰</div>
+                <div class="istatistik-baslik">Toplam Bağış</div>
+                <div class="istatistik-sayi" id="toplam-tutar">0</div>
+                <div class="istatistik-birim">TL</div>
+            </div>
+            <div class="istatistik-kart">
+                <div class="istatistik-icon">👥</div>
+                <div class="istatistik-baslik">Bağışçı Sayısı</div>
+                <div class="istatistik-sayi" id="toplam-bagisci">0</div>
+            </div>
+            <div class="istatistik-kart">
+                <div class="istatistik-icon">🔤</div>
+                <div class="istatistik-baslik">Toplam Harf</div>
+                <div class="istatistik-sayi" id="toplam-harf">0</div>
+            </div>
+        </div>
+
+       
+        <div class="harf-panel">
+            <h2>🔤 Harf Dağılımı</h2>
+            <div class="harf-grid">
+                <div class="harf-kart" style="background: #ff6b6b;">
+                    <div class="harf-simge">A</div>
+                    <div class="harf-sayi" id="harf-a">0</div>
+                </div>
+                <div class="harf-kart" style="background: #4ecdc4;">
+                    <div class="harf-simge">H</div>
+                    <div class="harf-sayi" id="harf-h">0</div>
+                </div>
+                <div class="harf-kart" style="background: #45b7d1;">
+                    <div class="harf-simge">M</div>
+                    <div class="harf-sayi" id="harf-m">0</div>
+                </div>
+                <div class="harf-kart" style="background: #ffa07a;">
+                    <div class="harf-simge">E</div>
+                    <div class="harf-sayi" id="harf-e">0</div>
+                </div>
+                <div class="harf-kart" style="background: #98d8c8;">
+                    <div class="harf-simge">T</div>
+                    <div class="harf-sayi" id="harf-t">0</div>
+                </div>
+            </div>
+
+    
+            <div class="grafik-container">
+                <div class="grafik-bar">
+                    <div class="bar-label">A</div>
+                    <div class="bar-track">
+                        <div class="bar-fill" id="bar-a">
+                            <span id="bar-a">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grafik-bar">
+                    <div class="bar-label">H</div>
+                    <div class="bar-track">
+                        <div class="bar-fill" id="bar-h">
+                            <span>0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grafik-bar">
+                    <div class="bar-label">M</div>
+                    <div class="bar-track">
+                        <div class="bar-fill" id="bar-m">
+                            <span>0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grafik-bar">
+                    <div class="bar-label">E</div>
+                    <div class="bar-track">
+                        <div class="bar-fill" id="bar-e">
+                            <span>0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grafik-bar">
+                    <div class="bar-label">T</div>
+                    <div class="bar-track">
+                        <div class="bar-fill" id="bar-t">
+                            <span>0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="ekle-panel">
+            <h2>➕ Bağışçı Ekle</h2>
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="bagisci-input" 
+                    placeholder="Bağışçı İsmi"
+                    class="bagisci-input"
+                >
+                <button onclick="bagisciEkle()" class="ekle-btn">Ekle</button>
+            </div>
+            <button onclick="ornekBagisciEkle()" class="ornek-btn">
+                🎲 10 Örnek Bağışçı Ekle
+            </button>
+        </div>
+
+       
+        <div class="liste-panel">
+            <h2>📋 Bağışçı Listesi</h2>
+            <div id="bagisci-listesi" class="bagisci-listesi">
+                <p class="bos-mesaj">Henüz bağışçı eklenmedi</p>
+            </div>
+        </div>
+
+        
+        <button onclick="sifirla()" class="sifirla-btn">🔄 Sıfırla</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
